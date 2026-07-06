@@ -28,12 +28,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0  # ensures tags available for hatch-vcs in local runs
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
@@ -44,7 +44,7 @@ jobs:
       - name: Install project and tooling
         run: |
           python -m pip install -e .
-          python -m pip install -U ruff mypy pytest build twine
+          python -m pip install -U "click>=8" ruff mypy pytest build twine
 
       - name: Ruff format check
         run: ruff format --check .
