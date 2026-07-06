@@ -44,7 +44,7 @@ jobs:
       - name: Install project and tooling
         run: |
           python -m pip install -e .
-          python -m pip install -U ruff mypy pytest build twine
+          python -m pip install -U "click>=8" ruff mypy pytest build twine
 
       - name: Ruff format check
         run: ruff format --check .
